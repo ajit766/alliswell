@@ -2,14 +2,38 @@
   "version": 2,
   "builds": [
     {
+      "src": "Public/**",
+      "use": "@vercel/static"
+    },
+    {
       "src": "api/index.js",
       "use": "@vercel/node"
     }
   ],
   "routes": [
     {
-      "src": "/(.*)",
+      "src": "/Token/(.*)",
       "dest": "api/index.js"
+    },
+    {
+      "src": "/V14/(.*)",
+      "dest": "api/index.js"
+    },
+    {
+      "src": "/V15/(.*)",
+      "dest": "api/index.js"
+    },
+    {
+      "src": "/V16/(.*)",
+      "dest": "api/index.js"
+    },
+    {
+      "src": "/SV7/(.*)",
+      "dest": "api/index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "Public/$1"
     }
   ]
 }

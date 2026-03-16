@@ -2,7 +2,12 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 dotenv.config({ path: '.env.local' });
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 var port = normalizePort(process.env.PORT || 5015);
@@ -18,7 +23,7 @@ import { router as routerFromSV7 } from "./SV7/routes.js";
 import { router as routerFromV15 } from "./V15/routes.js";
 import { router as routerFromV16 } from "./V16/routes.js";
 
-app.use(express.static('Public'));
+app.use(express.static(path.join(__dirname, 'Public')));
 app.use(cookieParser());
 
 app.use("/Token", routerFromToken);
