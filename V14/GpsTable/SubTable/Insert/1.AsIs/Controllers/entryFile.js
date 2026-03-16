@@ -2,13 +2,13 @@ import {
     postDefaultFunc as postDefaultFuncFromRepo
 } from '../Repos/entryFile.js';
 
-let postFilterDataFromBodyFunc = (req, res) => {
+let postFilterDataFromBodyFunc = async (req, res) => {
     let LocalRequestBody = req.body;
     let LocalParams = req.params;
     let LocalRowIndex = LocalParams.RowIndex;
     let LocalKeyName = LocalParams.KeyName;
 
-    let LocalFromRepo = postDefaultFuncFromRepo({
+    let LocalFromRepo = await postDefaultFuncFromRepo({
         inRequestBody: LocalRequestBody, inRowIndex: LocalRowIndex, inKeyName: LocalKeyName
     });
 

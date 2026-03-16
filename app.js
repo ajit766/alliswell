@@ -2,10 +2,13 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 
 import dotenv from 'dotenv';
-dotenv.config();
+dotenv.config({ path: '.env.local' });
 
 const app = express();
 var port = normalizePort(process.env.PORT || 5015);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 import { StartFunc as StartFuncFromMiddleware } from "./Token/MiddleWares/entryFile.js";
 
@@ -42,3 +45,5 @@ app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
     console.log(`Open here http://localhost:${port}`);
 });
+
+export default app;

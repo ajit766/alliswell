@@ -2,12 +2,12 @@ import {
     GetFunc as GetFuncRepo
 } from '../Repos/entryFile.js';
 
-let GetFunc = (req, res) => {
+let GetFunc = async (req, res) => {
     const LocalKey = req.params.inKey;
     const LocalValue = req.params.inValue;
 
 
-    let LocalFromRepo = GetFuncRepo({ inKey: LocalKey, inValue: LocalValue });
+    let LocalFromRepo = await GetFuncRepo({ inKey: LocalKey, inValue: LocalValue });
 
     if (LocalFromRepo.KTF === false) {
         res.status(404).send(LocalFromRepo.KReason);

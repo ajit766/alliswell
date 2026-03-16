@@ -1,7 +1,7 @@
 import { StartFunc as StartFuncFromReadFromFile } from '../KFs/returnSchema.js';
 
-let GetFunc = () => {
-    let LocalFromLowDb = StartFuncFromReadFromFile();
+let GetFunc = async () => {
+    let LocalFromLowDb = await StartFuncFromReadFromFile();
 
     return LocalFromLowDb;
 };

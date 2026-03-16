@@ -1,62 +1,8 @@
-import fs from "fs";
-
 import ParamsJson from '../../../../CommonFuncs/params.json' with {type: 'json'};
+import { subTableInsert } from '../../../../../../db.js';
 
-const StartFunc = ({ inRowIndex, inKeyName, inRequestBody }) => {
-  const LocalFileName = ParamsJson.TableName;
-  const LocalDataPath = ParamsJson.DataPath;
-  let LocalRowIndex = inRowIndex;
-  let LocalKeyName = inKeyName;
-
-  let LocalinDataToInsert = inRequestBody;
-
-  const filePath = `${LocalDataPath}/${LocalFileName}.json`;
-  let LocalReturnObject = {};
-  LocalReturnObject.KTF = false;
-
-  try {
-    if (fs.existsSync(filePath)) {
-      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-      let LocalRow = data.find(element => element.pk == LocalRowIndex);
-     
-      if (!LocalRow) {
-        LocalReturnObject.KReason = `No Row Data ${LocalRowIndex}.`
-        return LocalReturnObject;
-      };
-      
-      if (!Array.isArray(LocalRow[LocalKeyName])) {
-        LocalReturnObject.KReason = `${LocalKeyName} Key Not SubTable`;
-        return LocalReturnObject;
-      };
-      let LocalArrayPk = LocalRow[LocalKeyName].map(element => element.pk);
-
-      let LocalRemoveUndefined = LocalArrayPk.filter(function (element) {
-        return element !== undefined;
-      });
-
-      let numberArray = LocalRemoveUndefined.map(Number);
-      let MaxPk = Math.max(...numberArray, 0) + 1;
-
-      let LocalInsertData = { ...LocalinDataToInsert, pk: MaxPk, Fk: LocalRowIndex };
-      LocalRow[LocalKeyName].push(LocalInsertData)
-
-      fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
-
-      LocalReturnObject.KTF = true;
-      LocalReturnObject.SuccessText = `Inserted pk ${MaxPk} In To ${LocalKeyName} File: ${LocalFileName}.json successfully`;
-
-      return LocalReturnObject;
-    } else {
-      LocalReturnObject.KReason = `File ${LocalFileName}.json does not exist in ${LocalDataPath} folder.`;
-      console.warn(LocalReturnObject.KReason);
-
-      return LocalReturnObject;
-    };
-  } catch (err) {
-    console.error('Error:', err);
-  };
-
-  return LocalReturnObject;
+const StartFunc = async ({ inRowIndex, inKeyName, inRequestBody }) => {
+    return await subTableInsert(ParamsJson.TableName, inRowIndex, inKeyName, inRequestBody);
 };
 
 export { StartFunc };

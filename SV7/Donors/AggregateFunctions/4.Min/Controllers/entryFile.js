@@ -1,8 +1,8 @@
 import { GetFunc as GetFuncRepo } from '../Repos/entryFile.js';
 
-let GetMinFunc = (req, res) => {
+let GetMinFunc = async (req, res) => {
     const { columnName } = req.params;
-    const LocalFromRepo = GetFuncRepo();
+    const LocalFromRepo = await GetFuncRepo();
 
     if (!LocalFromRepo.KTF) {
         return res.status(404).send(LocalFromRepo.KReason);

@@ -2,8 +2,8 @@ import {
     GetFunc as GetFuncDal
 } from '../dals/entryFile.js';
 
-let GetFunc = ({ inKey, inValue }) => {
-    return GetFuncDal({ inKey, inValue });
+let GetFunc = async ({ inKey, inValue }) => {
+    return await GetFuncDal({ inKey, inValue });
 };
 
 export {

@@ -2,8 +2,8 @@ import {
     postDefaultFunc as postDefaultFuncFromDal
 } from '../Dals/entryFile.js';
 
-let postDefaultFunc = ({}) => {
-    let LocalFromDal = postDefaultFuncFromDal({});
+let postDefaultFunc = async ({}) => {
+    let LocalFromDal = await postDefaultFuncFromDal({});
 
     return LocalFromDal;
 };

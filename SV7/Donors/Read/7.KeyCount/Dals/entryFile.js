@@ -1,7 +1,7 @@
 import { StartFunc as StartFuncFromReadSelColumns } from '../KFs/readSelColumns.js';
 
-let getDefaultFunc = ({ inColumnName }) => {
-    let LocalFromLowDb = StartFuncFromReadSelColumns({ inColumnName });
+let getDefaultFunc = async ({ inColumnName }) => {
+    let LocalFromLowDb = await StartFuncFromReadSelColumns({ inColumnName });
 
     return LocalFromLowDb;
 };

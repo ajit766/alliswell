@@ -1,7 +1,7 @@
 import { StartFunc as StartFuncFromDeleteFromFile } from '../KFs/deleteFromFile.js';
 
-let postDefaultFunc = ({ inKey }) => {
-    let LocalFromLowDb = StartFuncFromDeleteFromFile({ inKey });
+let postDefaultFunc = async ({ inKey }) => {
+    let LocalFromLowDb = await StartFuncFromDeleteFromFile({ inKey });
 
     return LocalFromLowDb;
 };

@@ -4,11 +4,11 @@ import {
     postDefaultFunc as postDefaultFuncFromRepo
 } from '../Repos/entryFile.js';
 
-let postFilterDataFromBodyFunc = (req, res) => {
+let postFilterDataFromBodyFunc = async (req, res) => {
     let LocalRequestBody = req.body;
     let LocalCoumnSecret = LocalRequestBody.Secret;
 
-    let LocalFromRepo = postDefaultFuncFromRepo({ LocalCoumnSecret });
+    let LocalFromRepo = await postDefaultFuncFromRepo({ LocalCoumnSecret });
 
     if (LocalFromRepo.KTF === false) {
         res.status(409).send(LocalFromRepo.KTF);

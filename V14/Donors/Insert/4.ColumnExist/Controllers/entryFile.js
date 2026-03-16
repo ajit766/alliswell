@@ -2,12 +2,12 @@ import {
     postDefaultFunc as postDefaultFuncFromRepo
 } from '../Repos/entryFile.js';
 
-let postFilterDataFromBodyFunc = (req, res) => {
+let postFilterDataFromBodyFunc = async (req, res) => {
     let LocalRequestBody = req.body;
 	let LocalCoumnDonorMobile = LocalRequestBody.DonorMobile;
 	let LocalCoumnDonorName = LocalRequestBody.DonorName;
 
-    let LocalFromRepo = postDefaultFuncFromRepo({LocalCoumnDonorName,LocalCoumnDonorMobile});
+    let LocalFromRepo = await postDefaultFuncFromRepo({LocalCoumnDonorName,LocalCoumnDonorMobile});
 
     if (LocalFromRepo.KTF === false) {
         res.status(409).send(LocalFromRepo.KReason);

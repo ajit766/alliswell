@@ -1,7 +1,7 @@
 import { StartFunc as StartFuncFromInsertToFile } from '../KFs/insertToFile.js';
 
-let postDefaultFunc = ({}) => {
-    let LocalFromLowDb = StartFuncFromInsertToFile({});
+let postDefaultFunc = async ({}) => {
+    let LocalFromLowDb = await StartFuncFromInsertToFile({});
 
     return LocalFromLowDb;
 };

@@ -2,8 +2,8 @@ import {
     postDefaultFunc as postDefaultFuncFromDal
 } from '../Dals/entryFile.js';
 
-let postDefaultFunc = ({LocalCoumnSecret}) => {
-    let LocalFromDal = postDefaultFuncFromDal({LocalCoumnSecret});
+let postDefaultFunc = async ({LocalCoumnSecret}) => {
+    let LocalFromDal = await postDefaultFuncFromDal({LocalCoumnSecret});
 
     return LocalFromDal;
 };

@@ -2,10 +2,10 @@ import {
     getDefaultFunc as getDefaultFuncFromRepo
 } from '../Repos/entryFile.js';
 
-let getFilterDataFromBodyFunc = (req, res) => {
+let getFilterDataFromBodyFunc = async (req, res) => {
     let LocalColumnName = req.params.ColumnName;
 
-    let LocalFromRepo = getDefaultFuncFromRepo({
+    let LocalFromRepo = await getDefaultFuncFromRepo({
         inColumnName: LocalColumnName
     });
 
