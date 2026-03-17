@@ -1,7 +1,0 @@
-POST http://localhost:5015/V14/Donors/SubTable/Insert/WithUuIdAndDT/{RowIndex}/{KeyName}
-Content-Type: application/json
-
-{
-  "DonorName": "",
-  "DonorMobile": ""
-}

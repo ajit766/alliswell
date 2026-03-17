@@ -1,4 +1,16 @@
+/**
+ * db.js — MongoDB abstraction layer for TreeTag.
+ *
+ * All exported functions follow the KTF (Key True/False) return convention:
+ *   Success: { KTF: true,  JsonData: <result> }  or  { KTF: true, SuccessText: <message> }
+ *   Failure: { KTF: false, KReason: <error message> }
+ *
+ * The database connection is cached across calls (important for serverless
+ * environments like Vercel where the Node process may be reused between requests).
+ */
+
 import { MongoClient } from 'mongodb';
+import { randomUUID } from 'crypto';
 import dotenv from 'dotenv';
 dotenv.config({ path: '.env.local' });
 
@@ -572,12 +584,13 @@ async function groupBySum(tableName, columns) {
   return LocalReturnData;
 }
 
+/**
+ * Generates a cryptographically secure UUID v4.
+ * Uses Node's built-in crypto.randomUUID() (available since Node 14.17).
+ * @returns {string} UUID v4 string, e.g. "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
+ */
 function uuidv4() {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-    var r = Math.random() * 16 | 0,
-      v = c === 'x' ? r : (r & 0x3 | 0x8);
-    return v.toString(16);
-  });
+  return randomUUID();
 }
 
 export {

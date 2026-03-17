@@ -1,1 +1,0 @@
-DELETE http://localhost:5015/V14/GpsTable/Delete/WithPk/{pk}

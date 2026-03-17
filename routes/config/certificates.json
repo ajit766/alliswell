@@ -1,0 +1,14 @@
+{
+  "TableName": "Certificates",
+  "DataPath": "Data",
+  "Columns": ["username", "password", "name", "date", "plantNo", "lat", "lng"],
+  "ColumnsWithSchema": [
+    { "field": "username", "title": "username", "isInput": true },
+    { "field": "password", "title": "password", "isInput": true, "filterControl": "STRING" },
+    { "field": "name",     "title": "Name",     "isInput": true, "type": "input" },
+    { "field": "date",     "title": "Date",     "isInput": true, "type": "STRING" },
+    { "field": "plantNo",  "title": "plantNo",  "isInput": true, "type": "STRING" },
+    { "field": "lat",      "title": "Latitude", "isInput": true, "type": "STRING" },
+    { "field": "lng",      "title": "Longitude","isInput": true, "type": "STRING" }
+  ]
+}

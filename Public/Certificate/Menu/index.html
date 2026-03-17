@@ -97,23 +97,6 @@
     <script>
         lucide.createIcons();
 
-        /* 🔴 Google Sheet → JSON API */
-        const SHEET_API =
-            "/V16/Certificates/Read/AsIs";
-
-        let USERS = [];
-
-        /* Load users from Google Sheet */
-        fetch(SHEET_API)
-            .then(res => res.json())
-            .then(data => {
-                USERS = data;
-            })
-            .catch(() => {
-                document.getElementById("error").textContent =
-                    "Unable to load data. Please try again later.";
-            });
-
         /* Floating label animation */
         document.querySelectorAll(".input-field input").forEach(input => {
             input.addEventListener("input", () => {
@@ -133,31 +116,35 @@
             lucide.createIcons();
         });
 
-        /* Login logic */
-        document.getElementById("loginForm").addEventListener("submit", e => {
+        /* Login — credentials validated server-side; only this donor's data is returned */
+        document.getElementById("loginForm").addEventListener("submit", async e => {
             e.preventDefault();
 
-            const username = document.getElementById("username").value.trim().toLowerCase();
+            const username = document.getElementById("username").value.trim();
             const password = passInput.value;
             const errorBox = document.getElementById("error");
-
-            const user = USERS.find(u =>
-                u.username.toLowerCase() === username &&
-                u.password === password
-            );
-
-            if (!user) {
-                errorBox.textContent = "Invalid username or password";
-                return;
-            }
-
             errorBox.textContent = "";
 
-            /* Save session */
-            sessionStorage.setItem("loggedUser", username);
+            try {
+                const res = await fetch("/auth/donor/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password }),
+                });
 
-            /* Redirect */
-            window.location.href = "certificate.html";
+                if (!res.ok) {
+                    const data = await res.json();
+                    errorBox.textContent = data.error || "Invalid username or password";
+                    return;
+                }
+
+                const donorData = await res.json();
+                sessionStorage.setItem("donorData", JSON.stringify(donorData));
+                window.location.href = "certificate.html";
+
+            } catch {
+                errorBox.textContent = "Unable to reach server. Please try again.";
+            }
         });
     </script>
 

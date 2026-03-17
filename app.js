@@ -1,54 +1,60 @@
-import express from 'express';
-import cookieParser from 'cookie-parser';
-
+// ─── Imports ──────────────────────────────────────────────────────────────────
 import dotenv from 'dotenv';
-import path from 'path';
-import { fileURLToPath } from 'url';
 dotenv.config({ path: '.env.local' });
 
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+// API route factories (each returns a fresh Express router)
+import { createRouter as createDonorsFullRouter } from './routes/donorsFull.js';
+
+// Donor auth + admin panel
+import { router as authRouter }  from './routes/auth.js';
+import { router as adminRouter } from './routes/admin.js';
+
+// ─── App Setup ────────────────────────────────────────────────────────────────
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname  = path.dirname(__filename);
 
-const app = express();
-var port = normalizePort(process.env.PORT || 5015);
+const app  = express();
+const port = normalizePort(process.env.PORT || 5015);
 
+// ─── Middleware ───────────────────────────────────────────────────────────────
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-import { StartFunc as StartFuncFromMiddleware } from "./Token/MiddleWares/entryFile.js";
-
-import { router as routerFromToken } from "./Token/routes.js";
-import { router as routerFromV14 } from "./V14/routes.js";
-import { router as routerFromSV7 } from "./SV7/routes.js";
-import { router as routerFromV15 } from "./V15/routes.js";
-import { router as routerFromV16 } from "./V16/routes.js";
-
-app.use(express.static(path.join(__dirname, 'Public')));
 app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'Public')));
 
-app.use("/Token", routerFromToken);
-app.use("/V14", routerFromV14);
-app.use("/SV7", StartFuncFromMiddleware, routerFromSV7);
-app.use("/V15", routerFromV15);
-app.use("/V16", routerFromV16);
+// ─── Routes ───────────────────────────────────────────────────────────────────
 
-function normalizePort(val) {
-    var port = parseInt(val, 10);
+// Donor auth — POST /auth/donor/login (server-side credential check, no passwords to browser)
+app.use('/auth', authRouter);
 
-    if (isNaN(port)) {
-        return val;
-    }
+// Admin panel — login/logout + protected donor CRUD at /admin/api/*
+//               Static HTML served from Public/admin/ by express.static above
+app.use('/admin', adminRouter);
 
-    if (port >= 0) {
-        return port;
-    }
+// V14 — GpsTable CRUD (used by GPS Tag feature)
+app.use('/V14', createDonorsFullRouter());
 
-    return false;
-};
-
+// ─── Server ───────────────────────────────────────────────────────────────────
 app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`);
-    console.log(`Open here http://localhost:${port}`);
+    console.log(`TreeTag API listening on port ${port}`);
+    console.log(`Local: http://localhost:${port}`);
 });
+
+/**
+ * Normalises a port value from an environment variable.
+ * Accepts a numeric string or a named pipe string.
+ * Returns false if the value is invalid.
+ */
+function normalizePort(val) {
+    const port = parseInt(val, 10);
+    if (isNaN(port)) return val;   // named pipe
+    if (port >= 0)   return port;  // valid number
+    return false;
+}
 
 export default app;

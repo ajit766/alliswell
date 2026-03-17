@@ -1,7 +1,0 @@
-POST http://localhost:5015/V16/Certificates/Insert/Default
-Content-Type: application/json
-
-[
-  "sample1",
-  "sample2"
-]

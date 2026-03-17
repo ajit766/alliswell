@@ -1,0 +1,11 @@
+{
+  "TableName": "GpsCertificatedata",
+  "DataPath": "Data",
+  "Columns": ["Name", "TreeNo", "Latitude", "Longitude"],
+  "ColumnsWithSchema": [
+    { "field": "Name",      "title": "Name",     "isInput": true },
+    { "field": "TreeNo",    "title": "Tree No",  "isInput": true, "filterControl": "input" },
+    { "field": "Latitude",  "title": "Latitude", "isInput": true, "type": "STRING" },
+    { "field": "Longitude", "title": "Longitude","isInput": true, "type": "STRING" }
+  ]
+}

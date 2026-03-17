@@ -1,4 +1,0 @@
-POST http://localhost:5015/SV7/Donors/Read/SelColsAsArray
-Content-Type: application/json
-
-[ "exampleKey"]

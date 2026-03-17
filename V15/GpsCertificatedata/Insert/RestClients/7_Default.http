@@ -1,7 +1,0 @@
-POST http://localhost:5015/V15/GpsCertificatedata/Insert/Default
-Content-Type: application/json
-
-[
-  "sample1",
-  "sample2"
-]

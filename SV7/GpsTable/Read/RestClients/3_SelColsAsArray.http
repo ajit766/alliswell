@@ -1,4 +1,0 @@
-POST http://localhost:5015/SV7/GpsTable/Read/SelColsAsArray
-Content-Type: application/json
-
-[ "exampleKey"]

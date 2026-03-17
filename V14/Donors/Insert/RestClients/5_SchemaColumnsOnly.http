@@ -1,7 +1,0 @@
-POST http://localhost:5015/V14/Donors/Insert/SchemaColumnsOnly
-Content-Type: application/json
-
-{
-  "DonorName": "",
-  "DonorMobile": ""
-}

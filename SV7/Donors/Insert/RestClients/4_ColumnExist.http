@@ -1,7 +1,0 @@
-POST http://localhost:5015/SV7/Donors/Insert/ColumnExist
-Content-Type: application/json
-
-{
-  "DonorName": "",
-  "DonorMobile": ""
-}

@@ -1,9 +1,0 @@
-POST http://localhost:5015/V15/GpsCertificatedata/Insert/PkReturn
-Content-Type: application/json
-
-{
-  "Name": "",
-  "TreeNo": "",
-  "Latitude": "",
-  "Longitude": ""
-}

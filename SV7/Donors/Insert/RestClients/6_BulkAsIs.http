@@ -1,9 +1,0 @@
-POST http://localhost:5015/SV7/Donors/Insert/BulkAsIs
-Content-Type: application/json
-
-[
-  {
-    "DonorName": "",
-    "DonorMobile": ""
-  }
-]

@@ -1,4 +1,0 @@
-POST http://localhost:5015/V15/GpsTable/Read/SelColumns
-Content-Type: application/json
-
-[ "exampleKey"]

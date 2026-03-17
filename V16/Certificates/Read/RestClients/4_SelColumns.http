@@ -1,4 +1,0 @@
-POST http://localhost:5015/V16/Certificates/Read/SelColumns
-Content-Type: application/json
-
-[ "exampleKey"]

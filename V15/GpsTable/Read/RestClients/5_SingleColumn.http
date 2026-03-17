@@ -1,1 +1,0 @@
-GET http://localhost:5015/V15/GpsTable/Read/SingleColumn/{Column name}

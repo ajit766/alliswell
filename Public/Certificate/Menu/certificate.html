@@ -197,77 +197,66 @@
     <div id="cert-container"></div>
 
     <script>
-        const SHEET_API =
-            "/V16/Certificates/Read/AsIs";
-        const username = sessionStorage.getItem("loggedUser");
+        const raw = sessionStorage.getItem("donorData");
 
-        if (!username) {
+        if (!raw) {
             document.body.innerHTML = "<h3 style='text-align:center'>Unauthorized Access</h3>";
             throw "";
         }
 
-        fetch(SHEET_API)
-            .then(res => res.json())
-            .then(rows => {
-                const d = rows.find(r => r.username.toLowerCase() === username);
+        const d = JSON.parse(raw);
 
-                if (!d) {
-                    document.body.innerHTML = "<h3 style='text-align:center'>Certificate not found</h3>";
-                    return;
-                }
+        const mapLink  = `https://www.google.com/maps?q=${d.lat},${d.lng}`;
+        const mapEmbed = `https://maps.google.com/maps?q=${d.lat},${d.lng}&z=16&output=embed`;
 
-                const mapLink = `https://www.google.com/maps?q=${d.lat},${d.lng}`;
-                const mapEmbed = `https://maps.google.com/maps?q=${d.lat},${d.lng}&z=16&output=embed`;
+        document.getElementById("cert-container").innerHTML = `
+            <div class="certificate">
+                <div class="logo">
+                    <img src="../../assets/img/logo.png" alt="All Is Well Foundation">
+                </div>
 
-                document.getElementById("cert-container").innerHTML = `
-                <div class="certificate">
-                    <div class="logo">
-                        <img src="../../assets/img/logo.png" alt="All Is Well Foundation">
+                <h1>Geo-Tagging Certification</h1>
+                <div class="divider"></div>
+
+                <p>This certificate is proudly presented to</p>
+                <p class="name">${d.name}</p>
+                <p>for adopting the Plant No – <strong>${d.plantNo}</strong>.</p>
+
+                <!-- STATIC IMAGE (same for all certificates) -->
+                <img src="../../assets/img/2.jpg" class="tree-image" alt="Tree Image">
+
+                <div class="details-box">
+                    <p><strong>Species: </strong> Coconut</p>
+                    <p><strong>Location & Project:</strong> NTR Beach, Kakinada, Beach Plantation Project by All Is Well Foundation.</p>
+                    <p><strong>Year of Plantation:</strong> 2024 </p>
+                    <p><strong>Voice of the Tree:</strong></p>
+                    <p>I'm ${d.plantNo} Coconut Plant in Beach Plantation Project. Thanks to ${d.name} for adopting me on ${d.date}.</p>
+                </div>
+
+                <div class="geo-section">
+                    <div class="geo-title">🌍 Geo-Tag Verified Tree Location</div>
+
+                    <div class="geo-badges">
+                        <div class="geo-badge">Latitude: ${d.lat}</div>
+                        <div class="geo-badge">Longitude: ${d.lng}</div>
                     </div>
 
-                    <h1>Geo-Tagging Certification</h1>
-                    <div class="divider"></div>
-
-                    <p>This certificate is proudly presented to</p>
-                    <p class="name">${d.name}</p>
-                    <p>for adopting the Plant No – <strong>${d.plantNo}</strong>.</p>
-
-                    <!-- STATIC IMAGE (same for all certificates) -->
-                    <img src="../../assets/img/2.jpg" class="tree-image" alt="Tree Image">
-
-                    <div class="details-box">
-                        <p><strong>Species: </strong> Coconut</p>
-                        <p><strong>Location & Project:</strong> NTR Beach, Kakinada, Beach Plantation Project by All Is Well Foundation.</p>
-                        <p><strong>Year of Plantation:</strong> 2024 </p>
-                        <p><strong>Voice of the Tree:</strong></p>
-                        <p>I'm ${d.plantNo} Coconut Plant in Beach Plantation Project. Thanks to ${d.name} for adopting me on ${d.date}.</p>
+                    <div style="text-align:center">
+                        <a href="${mapLink}" target="_blank" class="map-btn">
+                            📍 View on Google Maps
+                        </a>
                     </div>
 
-                    <div class="geo-section">
-                        <div class="geo-title">🌍 Geo-Tag Verified Tree Location</div>
-
-                        <div class="geo-badges">
-                            <div class="geo-badge">Latitude: ${d.lat}</div>
-                            <div class="geo-badge">Longitude: ${d.lng}</div>
-                        </div>
-
-                        <div style="text-align:center">
-                            <a href="${mapLink}" target="_blank" class="map-btn">
-                                📍 View on Google Maps
-                            </a>
-                        </div>
-
-                        <div class="map-frame">
-                            <iframe src="${mapEmbed}" loading="lazy"></iframe>
-                        </div>
-                    </div>
-
-                    <div class="footer">
-                        Authorized Signature & Seal
+                    <div class="map-frame">
+                        <iframe src="${mapEmbed}" loading="lazy"></iframe>
                     </div>
                 </div>
-            `;
-            });
+
+                <div class="footer">
+                    Authorized Signature & Seal
+                </div>
+            </div>
+        `;
     </script>
 
 </body>
