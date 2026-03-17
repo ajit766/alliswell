@@ -20,13 +20,13 @@
 
 import express from 'express';
 import jwt from 'jsonwebtoken';
-import { readAll, insertOne, getCollection } from '../db.js';
+import { readAll, insertOne, alterByPk, deleteByPk } from '../db.js';
 
 const router = express.Router();
 
-const JWT_SECRET     = process.env.JWT_SECRET     || 'KeshavSoft';
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'pass123';
+const JWT_SECRET     = ADMIN_PASSWORD;
 const COOKIE_MAX_AGE = 4 * 60 * 60 * 1000; // 4 hours
 
 // ─── Middleware ────────────────────────────────────────────────────────────────
@@ -96,9 +96,11 @@ router.post('/api/donors', requireAdmin, async (req, res) => {
     res.status(201).json({ ok: true });
 });
 
-// PUT /admin/api/donors/:username — update a donor by username
-router.put('/api/donors/:username', requireAdmin, async (req, res) => {
-    const targetUsername = req.params.username;
+// PUT /admin/api/donors/:pk — update a donor by pk
+router.put('/api/donors/:pk', requireAdmin, async (req, res) => {
+    const pk = Number(req.params.pk);
+    if (isNaN(pk)) return res.status(400).json({ error: 'Invalid pk.' });
+
     const { name, username, password, plantNo, date, lat, lng } = req.body || {};
 
     const updates = {};
@@ -114,32 +116,19 @@ router.put('/api/donors/:username', requireAdmin, async (req, res) => {
         return res.status(400).json({ error: 'No fields provided to update.' });
     }
 
-    try {
-        const col = await getCollection('Certificates');
-        const result = await col.findOneAndUpdate(
-            { username: targetUsername },
-            { $set: updates },
-            { returnDocument: 'after' }
-        );
-        if (!result) return res.status(404).json({ error: 'Donor not found.' });
-        res.json({ ok: true });
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
+    const result = await alterByPk('Certificates', pk, updates);
+    if (!result.KTF) return res.status(404).json({ error: result.KReason || 'Donor not found.' });
+    res.json({ ok: true });
 });
 
-// DELETE /admin/api/donors/:username — delete a donor by username
-router.delete('/api/donors/:username', requireAdmin, async (req, res) => {
-    const targetUsername = req.params.username;
+// DELETE /admin/api/donors/:pk — delete a donor by pk
+router.delete('/api/donors/:pk', requireAdmin, async (req, res) => {
+    const pk = Number(req.params.pk);
+    if (isNaN(pk)) return res.status(400).json({ error: 'Invalid pk.' });
 
-    try {
-        const col = await getCollection('Certificates');
-        const result = await col.deleteOne({ username: targetUsername });
-        if (result.deletedCount === 0) return res.status(404).json({ error: 'Donor not found.' });
-        res.json({ ok: true });
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
+    const result = await deleteByPk('Certificates', pk);
+    if (!result.KTF) return res.status(404).json({ error: result.KReason || 'Donor not found.' });
+    res.json({ ok: true });
 });
 
 export { router };

@@ -178,8 +178,8 @@
                 <td>${esc(d.lat)}</td>
                 <td>${esc(d.lng)}</td>
                 <td class="action-btns">
-                    <button class="btn btn-outline-success btn-sm me-1" onclick="openEdit('${esc(d.username)}')">Edit</button>
-                    <button class="btn btn-outline-danger btn-sm" onclick="openDelete('${esc(d.username)}', '${esc(d.name)}')">Delete</button>
+                    <button class="btn btn-outline-success btn-sm me-1" onclick="openEdit(${d.pk})">Edit</button>
+                    <button class="btn btn-outline-danger btn-sm" onclick="openDelete(${d.pk}, '${esc(d.name)}')">Delete</button>
                 </td>
             </tr>
         `).join('');
@@ -202,12 +202,12 @@
     });
 
     // ── Edit donor ────────────────────────────────────────────────────────────
-    function openEdit(username) {
-        const donor = donors.find(d => d.username === username);
+    function openEdit(pk) {
+        const donor = donors.find(d => d.pk === pk);
         if (!donor) return;
 
         document.getElementById('donorModalLabel').textContent = 'Edit Donor';
-        document.getElementById('donorPk').value       = username;
+        document.getElementById('donorPk').value       = pk;
         document.getElementById('donorName').value     = donor.name     ?? '';
         document.getElementById('donorUsername').value = donor.username ?? '';
         document.getElementById('donorPassword').value = '';
@@ -250,7 +250,7 @@
         if (password) body.password = password;
 
         const isEdit = !!pk;
-        const url    = isEdit ? `/admin/api/donors/${encodeURIComponent(pk)}` : '/admin/api/donors';
+        const url    = isEdit ? `/admin/api/donors/${pk}` : '/admin/api/donors';
         const method = isEdit ? 'PUT' : 'POST';
 
         const res = await fetch(url, {
@@ -271,8 +271,8 @@
     });
 
     // ── Delete donor ──────────────────────────────────────────────────────────
-    function openDelete(username, name) {
-        deleteUsername = username;
+    function openDelete(pk, name) {
+        deleteUsername = pk;
         document.getElementById('deleteNameLabel').textContent = name;
         deleteModal.show();
     }
@@ -280,7 +280,7 @@
     document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
         if (!deleteUsername) return;
 
-        const res = await fetch(`/admin/api/donors/${encodeURIComponent(deleteUsername)}`, { method: 'DELETE' });
+        const res = await fetch(`/admin/api/donors/${deleteUsername}`, { method: 'DELETE' });
         deleteModal.hide();
 
         if (res.ok) {
