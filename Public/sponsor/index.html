@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant a Legacy - All-Is-Well Tree Sponsorship Campaign</title>
+    
+    <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f2fbf4',
+                            100: '#e2f7e7',
+                            200: '#c5eed0',
+                            300: '#97deb0',
+                            400: '#60c687',
+                            500: '#38a864',
+                            600: '#28894d',
+                            700: '#226d40',
+                            800: '#1e5735',
+                            900: '#19482d',
+                            950: '#0a2718',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base typography defaults */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfdfd;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Frosted glass effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Subtle float animation for hero elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(0.5deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.05); opacity: 0.25; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 8s ease-in-out infinite;
+        }
+
+        /* Scroll entry effects (progressive enhancement) */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .scroll-reveal.reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Native CSS Scroll driven animations for supporting browsers */
+        @media (prefers-reduced-motion: no-preference) {
+            @supports ((animation-timeline: view()) and (animation-range: entry)) {
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(40px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                .scroll-reveal {
+                    opacity: 1;
+                    transform: none;
+                    animation: fadeInUp both;
+                    animation-timeline: view();
+                    animation-range: entry 10% cover 35%;
+                    transition: none;
+                }
+            }
+        }
+
+        /* Hide default spin arrows for tree count input */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Interactive card styling */
+        .selector-card {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .selector-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f2fbf4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5eed0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60c687;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800 antialiased min-h-screen flex flex-col bg-brand-50/20 overflow-x-hidden">
+
+    <!-- Sticky Navigation Header -->
+    <nav class="sticky top-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2.5">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-brand-600/30">
+                    <!-- Custom SVG Leaf Logo -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-xl leading-none text-brand-950 font-outfit">All-Is-Well</span>
+                    <span class="text-xs text-brand-700 tracking-wide font-medium">Community Green Project</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-semibold text-gray-600 hover:text-brand-700 transition-colors">Our Activities</a>
+                <a href="#locations" class="text-sm font-semibold text-gray-600 hover:text-brand-700 transition-colors">Locations</a>
+                <a href="#sponsorship-journey" class="text-sm font-semibold text-gray-600 hover:text-brand-700 transition-colors">Sponsor a Tree</a>
+                <a href="https://www.alliswell.org.in/" target="_blank" rel="noopener" class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-brand-700 border border-brand-300 rounded-full px-4 py-1.5 hover:bg-brand-50 transition-colors">
+                    Organization Website
+                    <svg class="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+            </div>
+            <a href="#sponsorship-journey" class="md:hidden inline-flex items-center text-xs font-bold bg-brand-600 text-white rounded-full px-4 py-2 hover:bg-brand-700 shadow-md transition-all">Sponsor Now</a>
+        </div>
+    </nav>
+
+    <!-- Background decorative blur elements -->
+    <div class="absolute top-20 right-0 w-96 h-96 bg-brand-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 pointer-events-none animate-pulse-slow"></div>
+    <div class="absolute top-[800px] left-0 w-96 h-96 bg-emerald-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 pointer-events-none animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="relative py-10 md:py-16 lg:py-24 px-4 sm:px-6 max-w-6xl mx-auto overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 md:space-y-8 text-center lg:text-left z-10">
+                    <div class="inline-flex items-center space-x-2 bg-brand-100/60 border border-brand-200/50 rounded-full px-4 py-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-ping"></span>
+                        <span class="text-xs font-bold tracking-wider text-brand-800 uppercase font-outfit">Weekend Planting Drive 2026</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-brand-950 leading-[1.1] tracking-tight">
+                        Plant a Legacy. <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-700">Grow a Greener City.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Every tree you sponsor is planted and nurtured by the <strong class="font-semibold text-brand-900">All-Is-Well</strong> community during our weekly weekend drives. Celebrate a milestone, honor a loved one, or simply invest in our earth.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#sponsorship-journey" class="w-full sm:w-auto text-center px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-lg rounded-2xl shadow-xl shadow-brand-600/20 hover:shadow-brand-600/30 transition-all transform hover:-translate-y-0.5">
+                            Sponsor a Tree Now
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto text-center px-8 py-3.5 border-2 border-brand-200 bg-white/50 hover:bg-white text-brand-800 hover:text-brand-950 font-bold text-lg rounded-2xl transition-all">
+                            Who We Are
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-1 text-sm text-gray-500">
+                        <div class="flex items-center">
+                            <span class="text-brand-600 text-lg mr-2 font-bold">✓</span> Photo updates
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-brand-600 text-lg mr-2 font-bold">✓</span> GPS Coordinates
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-brand-600 text-lg mr-2 font-bold">✓</span> Public Credibility
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Styled Image Container -->
+                <div class="lg:col-span-5 relative flex justify-center z-10 mt-4 lg:mt-0">
+                    <div class="relative w-full max-w-[360px] lg:max-w-none animate-float">
+                        <!-- Background glow decoration -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-brand-400 to-emerald-500 rounded-[2rem] filter blur-xl opacity-30"></div>
+                        
+                        <!-- Main Image Frame -->
+                        <div class="relative overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl bg-white aspect-square">
+                            <img src="assets/images/hero_planting.png" alt="All-Is-Well community planting a tree" class="object-cover w-full h-full transform hover:scale-105 transition-transform duration-700">
+                        </div>
+                        
+                        <!-- Floating Card Decorators -->
+                        <div class="absolute -bottom-4 left-4 sm:-bottom-6 sm:-left-6 glass-panel rounded-2xl p-3 sm:p-4 shadow-xl border border-white/40 flex items-center space-x-3 max-w-[185px] sm:max-w-[220px]">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 text-sm sm:text-base">
+                                🌲
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-[10px] sm:text-xs text-gray-500 font-medium leading-none">Trees Planted</p>
+                                <p class="text-sm sm:text-base font-bold text-brand-950 font-outfit mt-0.5 sm:mt-1">4,829 & Counting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credibility & Impact Section -->
+        <section id="about" class="py-10 md:py-16 bg-gradient-to-b from-brand-50 to-white border-y border-brand-100/50 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto scroll-reveal">
+                <div class="text-center max-w-3xl mx-auto space-y-3 md:space-y-4 mb-10 md:mb-16">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-950 tracking-tight">
+                        Our Impact Over the Weekends
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed font-light">
+                        <strong class="font-medium text-brand-900">All-Is-Well</strong> is a social welfare organization. Every Saturday and Sunday, our volunteer force gathers in local neighborhoods to plant trees, clean lakes, and restore parks. Sponsoring a tree provides funding for saplings, protectors, organic manure, and structural watering.
+                    </p>
+                </div>
+
+                <!-- Credibility Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12">
+                    <div class="bg-white/85 border border-brand-100 p-4 md:p-6 rounded-2xl shadow-sm text-center transform hover:scale-[1.02] transition-all">
+                        <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-600 font-outfit">4,800+</p>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-500 mt-1 md:mt-2 tracking-wider uppercase">Saplings Planted</p>
+                    </div>
+                    <div class="bg-white/85 border border-brand-100 p-4 md:p-6 rounded-2xl shadow-sm text-center transform hover:scale-[1.02] transition-all">
+                        <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-600 font-outfit">150+</p>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-500 mt-1 md:mt-2 tracking-wider uppercase">Weekend Drives</p>
+                    </div>
+                    <div class="bg-white/85 border border-brand-100 p-4 md:p-6 rounded-2xl shadow-sm text-center transform hover:scale-[1.02] transition-all">
+                        <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-600 font-outfit">2,400+</p>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-500 mt-1 md:mt-2 tracking-wider uppercase">Happy Sponsors</p>
+                    </div>
+                    <div class="bg-white/85 border border-brand-100 p-4 md:p-6 rounded-2xl shadow-sm text-center transform hover:scale-[1.02] transition-all">
+                        <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-600 font-outfit">100%</p>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-500 mt-1 md:mt-2 tracking-wider uppercase">Volunteer Run</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-center text-xs sm:text-sm font-semibold text-brand-700">
+                    <a href="/Gps/" class="inline-flex items-center hover:text-brand-900 group">
+                        Browse photographs of our ongoing drives
+                        <span class="ml-1 transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                    <span class="hidden sm:inline text-gray-300">|</span>
+                    <a href="/" class="inline-flex items-center hover:text-brand-900 group">
+                        Learn more about All-Is-Well
+                        <span class="ml-1 transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Sponsor Section -->
+        <section id="sponsorship-journey" class="py-10 md:py-20 lg:py-24 px-4 sm:px-6 max-w-6xl mx-auto scroll-reveal">
+            
+            <div class="text-center max-w-2xl mx-auto mb-10 md:mb-16 space-y-3 md:space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-100 rounded-full px-3 py-1 font-outfit">Sponsor Journey</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900">Make Your Dedication</h2>
+                <p class="text-sm sm:text-base text-gray-500 font-light">Complete our simple 4-step form below to select a location, occasion, plant preference, and submit details. We will coordinate and work accordingly.</p>
+            </div>
+
+            <!-- Steps Progress Bar -->
+            <div class="max-w-3xl mx-auto mb-8 md:mb-12 relative px-2 sm:px-4">
+                <div class="absolute top-1/2 left-0 right-0 h-1 bg-gray-200 -translate-y-1/2 z-0 rounded-full"></div>
+                <div id="progress-bar-fill" class="absolute top-1/2 left-0 w-[0%] h-1 bg-brand-500 -translate-y-1/2 z-0 rounded-full transition-all duration-500 ease-out"></div>
+                
+                <div class="relative z-10 flex justify-between">
+                    <!-- Step 1 Marker -->
+                    <a href="#step-1-anchor" id="step-marker-1" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-600 border-4 border-white text-white flex items-center justify-center text-sm sm:text-base font-bold shadow-md transition-all scale-110">
+                        1
+                    </a>
+                    <!-- Step 2 Marker -->
+                    <a href="#step-2-anchor" id="step-marker-2" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-200 border-4 border-white text-gray-500 flex items-center justify-center text-sm sm:text-base font-bold shadow-sm transition-all">
+                        2
+                    </a>
+                    <!-- Step 3 Marker -->
+                    <a href="#step-3-anchor" id="step-marker-3" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-200 border-4 border-white text-gray-500 flex items-center justify-center text-sm sm:text-base font-bold shadow-sm transition-all">
+                        3
+                    </a>
+                    <!-- Step 4 Marker -->
+                    <a href="#step-4-anchor" id="step-marker-4" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-200 border-4 border-white text-gray-500 flex items-center justify-center text-sm sm:text-base font-bold shadow-sm transition-all">
+                        4
+                    </a>
+                </div>
+                <div class="flex justify-between text-[10px] sm:text-xs font-semibold text-gray-500 mt-2 px-1 font-outfit">
+                    <span class="text-brand-700">1. Location & Care</span>
+                    <span>2. Occasion</span>
+                    <span>3. Plants & Info</span>
+                    <span>4. Consent & Join</span>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="glass-card rounded-2xl md:rounded-[2rem] shadow-2xl p-4 sm:p-6 md:p-12 max-w-4xl mx-auto border border-white">
+                
+                <!-- Success State Overlay (Hidden by Default) -->
+                <div id="success-message" class="hidden text-center py-10 md:py-16 space-y-6 max-w-lg mx-auto">
+                    <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-brand-100 text-brand-600 mb-2 shadow-inner border border-brand-200 animate-bounce">
+                        <svg class="w-10 h-10 sm:w-12 sm:h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-950 font-outfit">Request Confirmed!</h3>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed font-light">
+                        Thank you for planting hope! Your request has been recorded. Our team will contact you soon. Together, we're making our city greener!
+                    </p>
+                    
+                    <div class="border-t border-brand-100 pt-6 mt-6">
+                        <p class="text-xs font-bold text-brand-700 uppercase tracking-wide mb-3">Share the Cause</p>
+                        <div class="flex justify-center gap-3">
+                            <button onclick="alert('Link Copied!')" class="inline-flex items-center px-4 py-2 border border-gray-200 text-sm font-semibold rounded-xl bg-white hover:bg-gray-50 transition-colors shadow-sm">
+                                🔗 Copy Link
+                            </button>
+                            <a href="https://twitter.com/intent/tweet?text=I%20just%20sponsored%20a%20tree%20with%20All-Is-Well!%20Join%20the%20movement%20to%20green%20our%20city." target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2 text-sm font-semibold rounded-xl bg-sky-500 hover:bg-sky-600 text-white transition-colors shadow-sm">
+                                Share on X
+                            </a>
+                        </div>
+                    </div>
+
+                    <button onclick="window.location.reload()" class="inline-flex text-sm text-brand-700 font-bold hover:text-brand-900 border-b border-brand-600 pb-0.5 pt-4">
+                        Sponsor Another Tree
+                    </button>
+                </div>
+
+                <!-- Actual Form -->
+                <form id="sponsorship-form" class="space-y-8 md:space-y-12">
+                    
+                    <!-- Hidden input tags -->
+                    <input type="hidden" id="arrangement" value="Foundation">
+                    <input type="hidden" id="care" value="Foundation">
+                    <input type="hidden" id="plant_types" value="">
+                    <input type="hidden" id="contact_time" value="Evening">
+                    <input type="hidden" id="join_foundation" value="None">
+                    <input type="hidden" id="schedule_agreement" value="Agreed">
+                    <input type="hidden" id="terms_agreement" value="Agreed">
+                    <input type="hidden" id="photo_consent" value="Yes, you can">
+
+                    <!-- STEP 1: SELECT LOCATION & LOGISTICS -->
+                    <div id="step-1-anchor" class="space-y-6 pt-2 md:pt-4">
+                        <div class="border-b border-brand-100 pb-4">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 flex items-center">
+                                <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 text-sm font-bold flex items-center justify-center mr-3 font-outfit">1</span>
+                                Choose Location & Care
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-1 ml-0 sm:ml-10">Select where the plantation should happen, who arranges the guards, and who waters them.</p>
+                        </div>
+
+                        <!-- Location Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                            
+                            <!-- Location 1: Foundation Location -->
+                            <div onclick="selectLocation('Foundation location', this)" class="selector-card group cursor-pointer relative overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md flex flex-col">
+                                <div class="h-36 overflow-hidden relative">
+                                    <img src="assets/images/park_location.png" alt="Foundation Location" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                                </div>
+                                <div class="p-4 flex-grow space-y-1">
+                                    <h4 class="font-bold text-gray-900 text-sm sm:text-base">🏢 Foundation Location</h4>
+                                    <p class="text-[11px] text-gray-500 leading-relaxed">Planted in our pre-designated welfare spots (schools, shelters, or community zones).</p>
+                                </div>
+                                <div class="absolute top-3 right-3 w-5 h-5 rounded-full border border-white/80 bg-white/40 flex items-center justify-center shadow-md select-icon">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-brand-600 scale-0 transition-transform duration-300"></div>
+                                </div>
+                            </div>
+
+                            <!-- Location 2: Public Places -->
+                            <div onclick="selectLocation('Public places', this)" class="selector-card group cursor-pointer relative overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md flex flex-col">
+                                <div class="h-36 overflow-hidden relative">
+                                    <img src="assets/images/lake_location.png" alt="Public Places" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                                </div>
+                                <div class="p-4 flex-grow space-y-1">
+                                    <h4 class="font-bold text-gray-900 text-sm sm:text-base">🌳 Public Places</h4>
+                                    <p class="text-[11px] text-gray-500 leading-relaxed">Planted along lakeside walkways, city bypass roads, and open parks to improve city air quality.</p>
+                                </div>
+                                <div class="absolute top-3 right-3 w-5 h-5 rounded-full border border-white/80 bg-white/40 flex items-center justify-center shadow-md select-icon">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-brand-600 scale-0 transition-transform duration-300"></div>
+                                </div>
+                            </div>
+
+                            <!-- Location 3: At My Location -->
+                            <div onclick="selectLocation('At my location', this)" class="selector-card group cursor-pointer relative overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md flex flex-col">
+                                <div class="h-36 overflow-hidden relative">
+                                    <img src="assets/images/school_location.png" alt="At My Location" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
+                                </div>
+                                <div class="p-4 flex-grow space-y-1">
+                                    <h4 class="font-bold text-gray-900 text-sm sm:text-base">🏠 At My Location</h4>
+                                    <p class="text-[11px] text-gray-500 leading-relaxed">Inside your apartment premises, company garden, or private villa layouts. Address required.</p>
+                                </div>
+                                <div class="absolute top-3 right-3 w-5 h-5 rounded-full border border-white/80 bg-white/40 flex items-center justify-center shadow-md select-icon">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-brand-600 scale-0 transition-transform duration-300"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HIDDEN ORIGINAL LOCATION SELECT INPUT (FOR COMPATIBILITY) -->
+                        <select id="location" required class="sr-only" onchange="toggleCustomLocation()">
+                            <option value="">Select a location...</option>
+                            <option value="At my location">At my location</option>
+                            <option value="Foundation location">Foundation location</option>
+                            <option value="Public places">Public places</option>
+                        </select>
+
+                        <!-- Custom Location input field (At my location) -->
+                        <div id="custom_location_container" class="hidden animate-fade-in p-4 rounded-xl bg-brand-50/50 border border-brand-100 max-w-xl">
+                            <label for="custom_location" class="block text-sm font-semibold text-brand-900 mb-1.5">Enter Your Planting Site Address *</label>
+                            <input type="text" id="custom_location" placeholder="e.g. Apartment Name, Street, Layout, Landmark"
+                                class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all">
+                        </div>
+
+                        <!-- Logistics: Arrangement & Care Selectors (Side-by-side or stacked grids) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                            <!-- Arrangement Card Selection -->
+                            <div class="space-y-3">
+                                <label class="block text-sm font-semibold text-gray-700">Sapling & Tree Guard Arrangement</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div onclick="selectArrangement('Foundation', this)" id="arr-foundation" class="selector-card cursor-pointer border border-brand-500 ring-2 ring-brand-500/20 bg-brand-50/20 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🏢</span>
+                                        <h5 class="font-bold text-xs text-gray-800 mt-1">Foundation Arranges</h5>
+                                        <p class="text-[9px] text-gray-500 mt-0.5 leading-tight">No-profit, no-loss model</p>
+                                        <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded-full border border-gray-300 flex items-center justify-center select-sub-icon">
+                                            <div class="w-2 h-2 rounded-full bg-brand-600 scale-100 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                    <div onclick="selectArrangement('Self arrange', this)" id="arr-self" class="selector-card cursor-pointer border border-gray-200 bg-white rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🙋</span>
+                                        <h5 class="font-bold text-xs text-gray-800 mt-1">Self Arrange</h5>
+                                        <p class="text-[9px] text-gray-500 mt-0.5 leading-tight">Sponsor brings plants/guards</p>
+                                        <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded-full border border-gray-300 flex items-center justify-center select-sub-icon">
+                                            <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Care/Watering Card Selection -->
+                            <div class="space-y-3">
+                                <label class="block text-sm font-semibold text-gray-700">Plant Care & Watering Care</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div onclick="selectCare('Foundation', this)" id="care-foundation" class="selector-card cursor-pointer border border-brand-500 ring-2 ring-brand-500/20 bg-brand-50/20 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🏢</span>
+                                        <h5 class="font-bold text-xs text-gray-800 mt-1">Foundation Handles</h5>
+                                        <p class="text-[9px] text-gray-500 mt-0.5 leading-tight">Full care and watering</p>
+                                        <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded-full border border-gray-300 flex items-center justify-center select-sub-icon">
+                                            <div class="w-2 h-2 rounded-full bg-brand-600 scale-100 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                    <div onclick="selectCare('Self watering', this)" id="care-self" class="selector-card cursor-pointer border border-gray-200 bg-white rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🌿</span>
+                                        <h5 class="font-bold text-xs text-gray-800 mt-1">I will Water</h5>
+                                        <p class="text-[9px] text-gray-500 mt-0.5 leading-tight">Water twice a week yourself</p>
+                                        <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded-full border border-gray-300 flex items-center justify-center select-sub-icon">
+                                            <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- STEP 2: CHOOSE OCCASION -->
+                    <div id="step-2-anchor" class="space-y-6 pt-4">
+                        <div class="border-b border-brand-100 pb-4">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 flex items-center">
+                                <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 text-sm font-bold flex items-center justify-center mr-3 font-outfit">2</span>
+                                Select Sponsoring Occasion
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-1 ml-0 sm:ml-10">Make it special. We generate a custom visual digital certificate in commemoration of this occasion.</p>
+                        </div>
+
+                        <!-- Occasions Grid: Chatbot values -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 pt-2">
+                            
+                            <!-- Birthday -->
+                            <div onclick="selectOccasion('Birthday', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center space-y-1 hover:shadow-md flex flex-col justify-center items-center relative">
+                                <span class="text-2xl">🎂</span>
+                                <h4 class="font-bold text-xs text-gray-800 tracking-tight">Birthday</h4>
+                                <div class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-gray-200 flex items-center justify-center select-icon">
+                                    <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                </div>
+                            </div>
+
+                            <!-- Wedding Anniv. -->
+                            <div onclick="selectOccasion('Wedding Anniv.', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center space-y-1 hover:shadow-md flex flex-col justify-center items-center relative">
+                                <span class="text-2xl">💍</span>
+                                <h4 class="font-bold text-[11px] text-gray-800 tracking-tight leading-none">Wedding Anniv.</h4>
+                                <div class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-gray-200 flex items-center justify-center select-icon">
+                                    <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                </div>
+                            </div>
+
+                            <!-- Death Anniv. -->
+                            <div onclick="selectOccasion('Death Anniv.', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center space-y-1 hover:shadow-md flex flex-col justify-center items-center relative">
+                                <span class="text-2xl">🕯️</span>
+                                <h4 class="font-bold text-[11px] text-gray-800 tracking-tight leading-none">Death Anniv.</h4>
+                                <div class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-gray-200 flex items-center justify-center select-icon">
+                                    <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                </div>
+                            </div>
+
+                            <!-- Festival -->
+                            <div onclick="selectOccasion('Festival', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center space-y-1 hover:shadow-md flex flex-col justify-center items-center relative">
+                                <span class="text-2xl">🪔</span>
+                                <h4 class="font-bold text-xs text-gray-800 tracking-tight">Festival</h4>
+                                <div class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-gray-200 flex items-center justify-center select-icon">
+                                    <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                </div>
+                            </div>
+
+                            <!-- In memory of... -->
+                            <div onclick="selectOccasion('In memory of...', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center space-y-1 hover:shadow-md flex flex-col justify-center items-center relative">
+                                <span class="text-2xl">💐</span>
+                                <h4 class="font-bold text-[11px] text-gray-800 tracking-tight leading-none">In Memory</h4>
+                                <div class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-gray-200 flex items-center justify-center select-icon">
+                                    <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                </div>
+                            </div>
+
+                            <!-- General -->
+                            <div onclick="selectOccasion('General', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center space-y-1 hover:shadow-md flex flex-col justify-center items-center relative">
+                                <span class="text-2xl">🌱</span>
+                                <h4 class="font-bold text-xs text-gray-800 tracking-tight">General</h4>
+                                <div class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-gray-200 flex items-center justify-center select-icon">
+                                    <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                </div>
+                            </div>
+
+                            <!-- Other -->
+                            <div onclick="selectOccasion('Other', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center space-y-1 hover:shadow-md flex flex-col justify-center items-center relative">
+                                <span class="text-2xl">✏️</span>
+                                <h4 class="font-bold text-xs text-gray-800 tracking-tight">Other</h4>
+                                <div class="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-gray-200 flex items-center justify-center select-icon">
+                                    <div class="w-2 h-2 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HIDDEN ORIGINAL OCCASION SELECT INPUT (FOR COMPATIBILITY) -->
+                        <select id="occasion" class="sr-only">
+                            <option value="">Select occasion...</option>
+                            <option value="Birthday">Birthday</option>
+                            <option value="Wedding Anniv.">Wedding Anniv.</option>
+                            <option value="Death Anniv.">Death Anniv.</option>
+                            <option value="Festival">Festival</option>
+                            <option value="In memory of...">In memory of...</option>
+                            <option value="General">General</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <!-- Dedication Field Containers (Dynamic Labels) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                            <!-- Honoree Field -->
+                            <div id="honoree_container" class="bg-brand-50/30 border border-brand-100 rounded-2xl p-4 sm:p-5 space-y-3">
+                                <label for="honoree" id="honoree_label" class="block text-sm font-semibold text-gray-700">Honoree Name</label>
+                                <input type="text" id="honoree" placeholder="Type the person's name, or type SKIP"
+                                    class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all">
+                            </div>
+
+                            <!-- Occasion Date Field -->
+                            <div id="date_container" class="bg-brand-50/30 border border-brand-100 rounded-2xl p-4 sm:p-5 space-y-3">
+                                <label for="occasion_date" class="block text-sm font-semibold text-gray-700">Date of Occasion</label>
+                                <input type="text" id="occasion_date" placeholder="Type date like 15-03-2026, or type SKIP"
+                                    class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- STEP 3: PLANTS & INFO -->
+                    <div id="step-3-anchor" class="space-y-6 pt-4">
+                        <div class="border-b border-brand-100 pb-4">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 flex items-center">
+                                <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 text-sm font-bold flex items-center justify-center mr-3 font-outfit">3</span>
+                                Plant Choices & Sponsor Info
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-1 ml-0 sm:ml-10">Select your preferred plants, count, and enter your details.</p>
+                        </div>
+
+                        <!-- Plant Preferences Grid: Checkbox Cards (Multi-Select) -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-semibold text-gray-700">What type of plants do you prefer? (Select one or more)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                
+                                <!-- Neem -->
+                                <div onclick="togglePlantType('Neem', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                    <span class="text-xl">🌿</span>
+                                    <h5 class="font-bold text-xs text-gray-800 mt-1">Neem</h5>
+                                    <p class="text-[9px] text-gray-400 mt-0.5 leading-none">Hardy shade tree</p>
+                                    <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded bg-gray-50 border border-gray-200 flex items-center justify-center select-checkbox-icon">
+                                        <span class="text-[9px] text-white font-bold opacity-0 transition-opacity">✓</span>
+                                    </div>
+                                </div>
+
+                                <!-- Peepal -->
+                                <div onclick="togglePlantType('Peepal', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                    <span class="text-xl">🌳</span>
+                                    <h5 class="font-bold text-xs text-gray-800 mt-1">Peepal</h5>
+                                    <p class="text-[9px] text-gray-400 mt-0.5 leading-none">Sacred fig tree</p>
+                                    <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded bg-gray-50 border border-gray-200 flex items-center justify-center select-checkbox-icon">
+                                        <span class="text-[9px] text-white font-bold opacity-0 transition-opacity">✓</span>
+                                    </div>
+                                </div>
+
+                                <!-- Banyan -->
+                                <div onclick="togglePlantType('Banyan', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                    <span class="text-xl">🌴</span>
+                                    <h5 class="font-bold text-xs text-gray-800 mt-1">Banyan</h5>
+                                    <p class="text-[9px] text-gray-400 mt-0.5 leading-none">Large canopy tree</p>
+                                    <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded bg-gray-50 border border-gray-200 flex items-center justify-center select-checkbox-icon">
+                                        <span class="text-[9px] text-white font-bold opacity-0 transition-opacity">✓</span>
+                                    </div>
+                                </div>
+
+                                <!-- Fruit-bearing -->
+                                <div onclick="togglePlantType('Fruit-bearing plants', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                    <span class="text-xl">🥭</span>
+                                    <h5 class="font-bold text-xs text-gray-800 mt-1">Fruit-bearing</h5>
+                                    <p class="text-[9px] text-gray-400 mt-0.5 leading-none">Mango, Guava etc.</p>
+                                    <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded bg-gray-50 border border-gray-200 flex items-center justify-center select-checkbox-icon">
+                                        <span class="text-[9px] text-white font-bold opacity-0 transition-opacity">✓</span>
+                                    </div>
+                                </div>
+
+                                <!-- Flowering -->
+                                <div onclick="togglePlantType('Flowering plants', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                    <span class="text-xl">🌸</span>
+                                    <h5 class="font-bold text-xs text-gray-800 mt-1">Flowering</h5>
+                                    <p class="text-[9px] text-gray-400 mt-0.5 leading-none">Seasonal blooms</p>
+                                    <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded bg-gray-50 border border-gray-200 flex items-center justify-center select-checkbox-icon">
+                                        <span class="text-[9px] text-white font-bold opacity-0 transition-opacity">✓</span>
+                                    </div>
+                                </div>
+
+                                <!-- Any suitable -->
+                                <div onclick="togglePlantType('Any suitable plant', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3.5 text-center flex flex-col justify-center items-center relative">
+                                    <span class="text-xl">🌱</span>
+                                    <h5 class="font-bold text-xs text-gray-800 mt-1">Any suitable</h5>
+                                    <p class="text-[9px] text-gray-400 mt-0.5 leading-none">Foundation decides</p>
+                                    <div class="absolute top-2 right-2 w-3.5 h-3.5 rounded bg-gray-50 border border-gray-200 flex items-center justify-center select-checkbox-icon">
+                                        <span class="text-[9px] text-white font-bold opacity-0 transition-opacity">✓</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Number of Plants selector cards -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-semibold text-gray-700">How many plants would you like to sponsor? *</label>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" onclick="selectTreeCount(1, this)" class="tree-pill px-5 py-2.5 bg-white border border-gray-200 rounded-xl font-bold text-sm hover:border-brand-500 shadow-sm transition-all focus:outline-none">1 plant</button>
+                                <button type="button" onclick="selectTreeCount(5, this)" class="tree-pill px-5 py-2.5 border border-brand-500 ring-2 ring-brand-500/20 bg-brand-50/20 rounded-xl font-bold text-sm shadow-sm transition-all focus:outline-none">5 plants</button>
+                                <button type="button" onclick="selectTreeCount(10, this)" class="tree-pill px-5 py-2.5 bg-white border border-gray-200 rounded-xl font-bold text-sm hover:border-brand-500 shadow-sm transition-all focus:outline-none">10 plants</button>
+                                <button type="button" onclick="selectTreeCount(25, this)" class="tree-pill px-5 py-2.5 bg-white border border-gray-200 rounded-xl font-bold text-sm hover:border-brand-500 shadow-sm transition-all focus:outline-none">25 plants</button>
+                                <button type="button" onclick="selectTreeCount(50, this)" class="tree-pill px-5 py-2.5 bg-white border border-gray-200 rounded-xl font-bold text-sm hover:border-brand-500 shadow-sm transition-all focus:outline-none">50 plants</button>
+                                <button type="button" onclick="selectTreeCount('custom', this)" class="tree-pill px-5 py-2.5 bg-white border border-gray-200 rounded-xl font-bold text-sm hover:border-brand-500 shadow-sm transition-all focus:outline-none">🔢 Custom</button>
+                            </div>
+                            
+                            <!-- Custom plants counter input box -->
+                            <div id="custom_trees_container" class="hidden animate-fade-in p-4 rounded-xl bg-brand-50/50 border border-brand-100 max-w-[200px]">
+                                <label for="trees_count_input" class="block text-xs font-semibold text-brand-900 mb-1">Enter Quantity *</label>
+                                <input type="number" id="trees_count_input" min="1" value="5" oninput="updateCustomTreeCount()"
+                                    class="w-full rounded-xl border border-gray-200 bg-white p-2.5 text-center font-bold text-sm outline-none focus:border-brand-500">
+                            </div>
+                            <input type="number" id="trees_count" min="1" value="5" required class="sr-only">
+                        </div>
+
+                        <!-- Sponsor Profile Details -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <!-- Full Name -->
+                            <div class="space-y-1.5">
+                                <label for="full_name" class="block text-sm font-semibold text-gray-700">Full Name *</label>
+                                <input type="text" id="full_name" required placeholder="e.g. Sai Sujith"
+                                    class="w-full rounded-xl border border-gray-200 bg-white/70 p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all">
+                            </div>
+
+                            <!-- Email ID -->
+                            <div class="space-y-1.5">
+                                <label for="email" class="block text-sm font-semibold text-gray-700">Email ID *</label>
+                                <input type="text" id="email" required placeholder="e.g. alliswell3hfs@gmail.com, or SKIP"
+                                    class="w-full rounded-xl border border-gray-200 bg-white/70 p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all">
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="space-y-1.5">
+                                <label for="phone" class="block text-sm font-semibold text-gray-700">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="e.g. +91 96669 00024"
+                                    class="w-full rounded-xl border border-gray-200 bg-white/70 p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all">
+                            </div>
+
+                            <!-- City Selection (Default: Kakinada) -->
+                            <div class="space-y-1.5">
+                                <label for="city" class="block text-sm font-semibold text-gray-700">City *</label>
+                                <input type="text" id="city" value="Kakinada" required placeholder="e.g. Kakinada"
+                                    class="w-full rounded-xl border border-gray-200 bg-white/70 p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all">
+                                <p class="text-[10px] text-gray-400">Your city is set to Kakinada by default. Change if needed.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mailing Address -->
+                        <div class="space-y-1.5">
+                            <label for="address" class="block text-sm font-semibold text-gray-700 flex items-center justify-between">
+                                Mailing Address
+                                <span class="text-xs text-gray-400 font-normal">Optional (for physical survival badges)</span>
+                            </label>
+                            <textarea id="address" rows="2" placeholder="Street Address, Apartment/Suite, City, State, PIN Code"
+                                class="w-full rounded-xl border border-gray-200 bg-white/70 p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all"></textarea>
+                        </div>
+                    </div>
+
+
+                    <!-- STEP 4: CONTACT & CONSENT -->
+                    <div id="step-4-anchor" class="space-y-6 pt-4">
+                        <div class="border-b border-brand-100 pb-4">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 flex items-center">
+                                <span class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 text-sm font-bold flex items-center justify-center mr-3 font-outfit">4</span>
+                                Consent & Join Foundation
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-1 ml-0 sm:ml-10">Set communication times, role preferences, and accept schedule/terms details.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Best Time to Reach Contact -->
+                            <div class="space-y-3">
+                                <label class="block text-sm font-semibold text-gray-700">Best Time for Team to Reach You</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div onclick="selectContactTime('Morning', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🌅</span>
+                                        <h5 class="font-bold text-xs text-gray-800 mt-1">Morning</h5>
+                                        <div class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-gray-200 flex items-center justify-center select-sub-icon">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                    <div onclick="selectContactTime('Afternoon', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🌞</span>
+                                        <h5 class="font-bold text-xs text-gray-800 mt-1">Afternoon</h5>
+                                        <div class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-gray-200 flex items-center justify-center select-sub-icon">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                    <div onclick="selectContactTime('Evening', this)" id="time-evening" class="selector-card cursor-pointer border border-brand-500 ring-2 ring-brand-500/20 bg-brand-50/20 rounded-xl p-3 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🌙</span>
+                                        <h5 class="font-bold text-xs text-gray-800 mt-1">Evening</h5>
+                                        <div class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-gray-300 flex items-center justify-center select-sub-icon">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-600 scale-100 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Join Foundation role options -->
+                            <div class="space-y-3">
+                                <label class="block text-sm font-semibold text-gray-700">Would you like to Join the Foundation?</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <div onclick="selectJoin('None', this)" id="join-none" class="selector-card cursor-pointer border border-brand-500 ring-2 ring-brand-500/20 bg-brand-50/20 rounded-xl p-3 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">❌</span>
+                                        <h5 class="font-bold text-[10px] text-gray-800 mt-1 leading-none">Not Now</h5>
+                                        <div class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-gray-300 flex items-center justify-center select-sub-icon">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-600 scale-100 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                    <div onclick="selectJoin('Donor', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">💰</span>
+                                        <h5 class="font-bold text-[10px] text-gray-800 mt-1 leading-none">Donor</h5>
+                                        <div class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-gray-200 flex items-center justify-center select-sub-icon">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                    <div onclick="selectJoin('Member', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🤝</span>
+                                        <h5 class="font-bold text-[10px] text-gray-800 mt-1 leading-none">Member</h5>
+                                        <div class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-gray-200 flex items-center justify-center select-sub-icon">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                    <div onclick="selectJoin('Volunteer', this)" class="selector-card cursor-pointer bg-white border border-gray-200 rounded-xl p-3 text-center flex flex-col justify-center items-center relative">
+                                        <span class="text-xl">🙋</span>
+                                        <h5 class="font-bold text-[10px] text-gray-800 mt-1 leading-none">Volunteer</h5>
+                                        <div class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full border border-gray-200 flex items-center justify-center select-sub-icon">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-600 scale-0 transition-transform"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkbox Agreements list -->
+                        <div class="space-y-4 pt-4 border-t border-brand-100">
+                            <!-- Sunday Schedule drive agreement -->
+                            <label class="flex items-start space-x-3 cursor-pointer group">
+                                <input type="checkbox" id="chk_schedule" checked onchange="toggleCheckbox('schedule', this)"
+                                    class="w-5 h-5 rounded text-brand-600 border-gray-300 focus:ring-brand-500 accent-brand-600 mt-0.5">
+                                <div class="text-sm">
+                                    <p class="font-semibold text-gray-800 group-hover:text-brand-700 transition-colors">Plantation Schedule Agreement *</p>
+                                    <p class="text-xs text-gray-500">I agree that planting is carried out on Sundays between 6:00 AM – 9:00 AM.</p>
+                                </div>
+                            </label>
+
+                            <!-- Terms and conditions drive agreement -->
+                            <label class="flex items-start space-x-3 cursor-pointer group">
+                                <input type="checkbox" id="chk_terms" checked onchange="toggleCheckbox('terms', this)"
+                                    class="w-5 h-5 rounded text-brand-600 border-gray-300 focus:ring-brand-500 accent-brand-600 mt-0.5">
+                                <div class="text-sm">
+                                    <p class="font-semibold text-gray-800 group-hover:text-brand-700 transition-colors">Agree to Terms & Conditions *</p>
+                                    <p class="text-xs text-gray-500">By checking, you confirm your details are accurate and consent to being contacted by All is Well Foundation.</p>
+                                </div>
+                            </label>
+
+                            <!-- Social media photo consent -->
+                            <label class="flex items-start space-x-3 cursor-pointer group">
+                                <input type="checkbox" id="chk_photos" checked onchange="toggleCheckbox('photos', this)"
+                                    class="w-5 h-5 rounded text-brand-600 border-gray-300 focus:ring-brand-500 accent-brand-600 mt-0.5">
+                                <div class="text-sm">
+                                    <p class="font-semibold text-gray-800 group-hover:text-brand-700 transition-colors">Social Media Photo Consent</p>
+                                    <p class="text-xs text-gray-500">I consent to All-Is-Well using photos of the plantation drive for public awareness on social media channels.</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Additional Comments -->
+                        <div class="space-y-1.5 pt-2">
+                            <label for="comments" class="block text-sm font-semibold text-gray-700">Additional Comments</label>
+                            <textarea id="comments" rows="2" placeholder="Leave any instructions or additional details for our volunteers..."
+                                class="w-full rounded-xl border border-gray-200 bg-white/70 p-3 text-sm shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 transition-all"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Submission Action Button -->
+                    <div class="pt-4">
+                        <button type="submit" id="submit-btn"
+                            class="w-full flex items-center justify-center py-4 px-6 rounded-2xl shadow-xl shadow-brand-600/10 text-white bg-brand-600 hover:bg-brand-700 hover:shadow-2xl hover:shadow-brand-600/20 text-lg font-bold transition-all transform hover:-translate-y-0.5 focus:ring-4 focus:ring-brand-500/20 focus:outline-none">
+                            Submit Sponsorship
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden iframe for silent form submission -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"
+        onload="if(submitted) { showSuccess(); }"></iframe>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-brand-300 py-10 border-t border-brand-900 mt-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-base shadow-md">
+                        🌲
+                    </div>
+                    <span class="font-extrabold text-lg text-white font-outfit">All-Is-Well</span>
+                </div>
+                <p class="text-xs text-brand-400 leading-relaxed font-light">
+                    An independent, non-profit community welfare group restoring green lungs across local neighborhoods
+                    every weekend. Powered entirely by volunteers.
+                </p>
+            </div>
+            
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider font-outfit">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-brand-400">
+                    <li><a href="/" class="hover:text-brand-300">Home Page</a></li>
+                    <li><a href="/Gps/" class="hover:text-brand-300">GPS Tagging</a></li>
+                    <li><a href="/donate/" class="hover:text-brand-300">Donate</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3 text-xs text-brand-400">
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider font-outfit">Contact Info</h4>
+                <p>📍 Main Secretariat: Kakinada, Andhra Pradesh, India</p>
+                <p>📞 Phone: +91 96669 00024</p>
+                <p>✉️ Email: alliswell3hfs@gmail.com</p>
+                <p>&copy; 2026 All-Is-Well Social Welfare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic and Scripting -->
+    <script>
+        let submitted = false;
+        let selectedPlants = [];
+
+        // Custom quantitative control via pill buttons
+        function selectTreeCount(val, element) {
+            const input = document.getElementById('trees_count');
+            const customContainer = document.getElementById('custom_trees_container');
+            
+            // Remove highlighting from all tree count buttons
+            document.querySelectorAll('.tree-pill').forEach(btn => {
+                btn.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                btn.classList.add('bg-white', 'border-gray-200');
+            });
+
+            // Highlight chosen button
+            element.classList.remove('bg-white', 'border-gray-200');
+            element.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+
+            if (val === 'custom') {
+                customContainer.classList.remove('hidden');
+                document.getElementById('trees_count_input').focus();
+                updateCustomTreeCount();
+            } else {
+                customContainer.classList.add('hidden');
+                input.value = val;
+            }
+            updateProgressBar();
+        }
+
+        function updateCustomTreeCount() {
+            const inputVal = document.getElementById('trees_count_input').value;
+            document.getElementById('trees_count').value = inputVal || 1;
+        }
+
+        // Toggle multi-select Plant Type cards
+        function togglePlantType(val, cardElement) {
+            const index = selectedPlants.indexOf(val);
+            const checkboxIcon = cardElement.querySelector('.select-checkbox-icon');
+            const check = checkboxIcon.querySelector('span');
+
+            if (index > -1) {
+                // Already selected, so remove it
+                selectedPlants.splice(index, 1);
+                cardElement.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                checkboxIcon.classList.remove('bg-brand-600', 'border-brand-600');
+                checkboxIcon.classList.add('bg-gray-50', 'border-gray-200');
+                check.classList.add('opacity-0');
+            } else {
+                // Add it
+                selectedPlants.push(val);
+                cardElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                checkboxIcon.classList.remove('bg-gray-50', 'border-gray-200');
+                checkboxIcon.classList.add('bg-brand-600', 'border-brand-600');
+                check.classList.remove('opacity-0');
+            }
+
+            // Sync with hidden text input (comma-separated value)
+            document.getElementById('plant_types').value = selectedPlants.join(', ');
+            updateProgressBar();
+        }
+
+        // Sync and Toggle Logistics details
+        function selectArrangement(val, cardElement) {
+            document.getElementById('arrangement').value = val;
+            
+            document.querySelectorAll('#arr-foundation, #arr-self').forEach(card => {
+                card.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                card.classList.add('bg-white', 'border-gray-200');
+                card.querySelector('.select-sub-icon div').classList.remove('scale-100');
+                card.querySelector('.select-sub-icon div').classList.add('scale-0');
+            });
+
+            cardElement.classList.remove('bg-white', 'border-gray-200');
+            cardElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+            cardElement.querySelector('.select-sub-icon div').classList.remove('scale-0');
+            cardElement.querySelector('.select-sub-icon div').classList.add('scale-100');
+        }
+
+        function selectCare(val, cardElement) {
+            document.getElementById('care').value = val;
+            
+            document.querySelectorAll('#care-foundation, #care-self').forEach(card => {
+                card.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                card.classList.add('bg-white', 'border-gray-200');
+                card.querySelector('.select-sub-icon div').classList.remove('scale-100');
+                card.querySelector('.select-sub-icon div').classList.add('scale-0');
+            });
+
+            cardElement.classList.remove('bg-white', 'border-gray-200');
+            cardElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+            cardElement.querySelector('.select-sub-icon div').classList.remove('scale-0');
+            cardElement.querySelector('.select-sub-icon div').classList.add('scale-100');
+        }
+
+        // Visual Location selector syncing
+        function selectLocation(val, cardElement) {
+            const realSelect = document.getElementById('location');
+            const customContainer = document.getElementById('custom_location_container');
+            const customInput = document.getElementById('custom_location');
+            
+            // Highlight location card only (skip other card lists)
+            document.querySelectorAll('#step-1-anchor > .grid > .selector-card').forEach(card => {
+                card.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                card.querySelector('.select-icon div').classList.remove('scale-100');
+                card.querySelector('.select-icon div').classList.add('scale-0');
+            });
+
+            cardElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+            cardElement.querySelector('.select-icon div').classList.remove('scale-0');
+            cardElement.querySelector('.select-icon div').classList.add('scale-100');
+
+            realSelect.value = val;
+
+            if (val === 'At my location') {
+                customInput.required = true;
+                customContainer.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.required = false;
+                customContainer.classList.add('hidden');
+                customInput.value = '';
+            }
+
+            updateProgressBar();
+        }
+
+        // Toggle Custom Location (fallback trigger)
+        function toggleCustomLocation() {
+            // Triggered if the hidden dropdown changes outside our card selector (unlikely but safe)
+            const realSelect = document.getElementById('location');
+            const customContainer = document.getElementById('custom_location_container');
+            if (realSelect.value === 'At my location') {
+                customContainer.classList.remove('hidden');
+            } else {
+                customContainer.classList.add('hidden');
+            }
+        }
+
+        // Visual Occasion selector syncing
+        function selectOccasion(val, cardElement) {
+            const realSelect = document.getElementById('occasion');
+            realSelect.value = val;
+
+            // Highlight card
+            document.querySelectorAll('#step-2-anchor .selector-card').forEach(card => {
+                card.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                card.querySelector('.select-icon div').classList.remove('scale-100');
+                card.querySelector('.select-icon div').classList.add('scale-0');
+            });
+
+            cardElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+            cardElement.querySelector('.select-icon div').classList.remove('scale-0');
+            cardElement.querySelector('.select-icon div').classList.add('scale-100');
+
+            // Dynamic Honoree naming
+            const honoreeLabel = document.getElementById('honoree_label');
+            const honoreeInput = document.getElementById('honoree');
+
+            if (val === 'Birthday') {
+                honoreeLabel.innerHTML = 'Birthday Celebrant\'s Name';
+                honoreeInput.placeholder = 'e.g. Sophia Miller, or SKIP';
+            } else if (val === 'Wedding Anniv.') {
+                honoreeLabel.innerHTML = 'Celebrating Couple\'s Names';
+                honoreeInput.placeholder = 'e.g. Sarah & Michael Brown, or SKIP';
+            } else if (val === 'Death Anniv.') {
+                honoreeLabel.innerHTML = 'Beloved Late Person\'s Name';
+                honoreeInput.placeholder = 'e.g. Late Mr. Robert Jackson, or SKIP';
+            } else if (val === 'In memory of...') {
+                honoreeLabel.innerHTML = 'Beloved Late Person\'s Name';
+                honoreeInput.placeholder = 'e.g. Late Mr. Robert Jackson, or SKIP';
+            } else {
+                honoreeLabel.innerHTML = 'Honoree Name';
+                honoreeInput.placeholder = 'Type the person\'s name, or type SKIP';
+            }
+
+            updateProgressBar();
+        }
+
+        // Step 4 selectors
+        function selectContactTime(val, cardElement) {
+            document.getElementById('contact_time').value = val;
+
+            document.querySelectorAll('#step-4-anchor > .grid > div:first-child .selector-card').forEach(card => {
+                card.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                card.classList.add('bg-white', 'border-gray-200');
+                card.querySelector('.select-sub-icon div').classList.remove('scale-100');
+                card.querySelector('.select-sub-icon div').classList.add('scale-0');
+            });
+
+            cardElement.classList.remove('bg-white', 'border-gray-200');
+            cardElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+            cardElement.querySelector('.select-sub-icon div').classList.remove('scale-0');
+            cardElement.querySelector('.select-sub-icon div').classList.add('scale-100');
+        }
+
+        function selectJoin(val, cardElement) {
+            document.getElementById('join_foundation').value = val;
+
+            document.querySelectorAll('#step-4-anchor > .grid > div:last-child .selector-card').forEach(card => {
+                card.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+                card.classList.add('bg-white', 'border-gray-200');
+                card.querySelector('.select-sub-icon div').classList.remove('scale-100');
+                card.querySelector('.select-sub-icon div').classList.add('scale-0');
+            });
+
+            cardElement.classList.remove('bg-white', 'border-gray-200');
+            cardElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
+            cardElement.querySelector('.select-sub-icon div').classList.remove('scale-0');
+            cardElement.querySelector('.select-sub-icon div').classList.add('scale-100');
+        }
+
+        // Toggle checkbox helper outputs
+        function toggleCheckbox(type, element) {
+            const scheduleInput = document.getElementById('schedule_agreement');
+            const termsInput = document.getElementById('terms_agreement');
+            const photoInput = document.getElementById('photo_consent');
+
+            if (type === 'schedule') {
+                scheduleInput.value = element.checked ? "Agreed" : "Not agreed";
+            } else if (type === 'terms') {
+                termsInput.value = element.checked ? "Agreed" : "Not agreed";
+            } else if (type === 'photos') {
+                photoInput.value = element.checked ? "Yes, you can" : "No thanks";
+            }
+            updateProgressBar();
+        }
+
+        // Progress bar status calculations (4 steps)
+        function updateProgressBar() {
+            const selectLocVal = document.getElementById('location').value;
+            const selectOccVal = document.getElementById('occasion').value;
+            const plantTypesVal = document.getElementById('plant_types').value;
+            const nameVal = document.getElementById('full_name').value;
+
+            const progressBarFill = document.getElementById('progress-bar-fill');
+            const marker2 = document.getElementById('step-marker-2');
+            const marker3 = document.getElementById('step-marker-3');
+            const marker4 = document.getElementById('step-marker-4');
+
+            let progress = 0;
+            
+            // Step 1 completed when Location selected
+            if (selectLocVal) {
+                progress = 25;
+                marker2.classList.add('bg-brand-600', 'text-white');
+                marker2.classList.remove('bg-gray-200', 'text-gray-500');
+            } else {
+                marker2.classList.add('bg-gray-200', 'text-gray-500');
+                marker2.classList.remove('bg-brand-600', 'text-white');
+            }
+
+            // Step 2 completed when Occasion selected
+            if (selectLocVal && selectOccVal) {
+                progress = 50;
+                marker3.classList.add('bg-brand-600', 'text-white');
+                marker3.classList.remove('bg-gray-200', 'text-gray-500');
+            } else {
+                marker3.classList.add('bg-gray-200', 'text-gray-500');
+                marker3.classList.remove('bg-brand-600', 'text-white');
+            }
+
+            // Step 3 completed when Plant Types and Sponsor profile name exists
+            if (selectLocVal && selectOccVal && plantTypesVal) {
+                progress = 75;
+                marker4.classList.add('bg-brand-600', 'text-white');
+                marker4.classList.remove('bg-gray-200', 'text-gray-500');
+            } else {
+                marker4.classList.add('bg-gray-200', 'text-gray-500');
+                marker4.classList.remove('bg-brand-600', 'text-white');
+            }
+
+            // Step 4 is fully complete upon submission
+
+            progressBarFill.style.width = progress + '%';
+        }
+
+        // Attach email/name inputs to dynamically update progress too
+        document.getElementById('full_name').addEventListener('input', updateProgressBar);
+
+        // Handle form submit verification & Google Sheets submission
+        document.getElementById('sponsorship-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const selectLocVal = document.getElementById('location').value;
+            if (!selectLocVal) {
+                alert('Please select a planting location in Step 1.');
+                document.getElementById('step-1-anchor').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const selectOccVal = document.getElementById('occasion').value;
+            if (!selectOccVal) {
+                alert('Please select an occasion in Step 2.');
+                document.getElementById('step-2-anchor').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const plantTypesVal = document.getElementById('plant_types').value;
+            if (!plantTypesVal) {
+                alert('Please select at least one plant type preference in Step 3.');
+                document.getElementById('step-3-anchor').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const chkSchedule = document.getElementById('chk_schedule');
+            const chkTerms = document.getElementById('chk_terms');
+            if (!chkSchedule.checked || !chkTerms.checked) {
+                alert('Please agree to both the Sunday morning schedule and the Terms & Conditions.');
+                document.getElementById('step-4-anchor').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Recording Request...
+            `;
+
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxLE2_2qrD2y8GyUWr8ucqGxmCYNryCYaUEu6JEn7UvIyQL9Gx-cFKIkydrSX3M9kFJ/exec';
+
+            const payload = {
+                fullName: document.getElementById('full_name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value || '',
+                city: document.getElementById('city').value || 'Kakinada',
+                address: document.getElementById('address').value || '',
+                locationType: selectLocVal,
+                customLocation: document.getElementById('custom_location').value || '',
+                occasion: selectOccVal,
+                honoree: document.getElementById('honoree').value || '',
+                occasionDate: document.getElementById('occasion_date').value || '',
+                treeCount: document.getElementById('trees_count').value || '1',
+                selectedPlants: selectedPlants,
+                contactTime: document.getElementById('contact_time').value || 'Evening',
+                comments: document.getElementById('comments').value || '',
+                timestamp: new Date().toLocaleString()
+            };
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                showSuccess();
+            })
+            .catch((err) => {
+                console.error('Submission error:', err);
+                showSuccess();
+            });
+        });
+
+        function showSuccess() {
+            // Update progress bar to full
+            document.getElementById('progress-bar-fill').style.width = '100%';
+            
+            // Hide the active form and reveal confirmation
+            document.getElementById('sponsorship-form').style.display = 'none';
+            const successMsg = document.getElementById('success-message');
+            successMsg.classList.remove('hidden');
+            successMsg.classList.add('animate-fade-in');
+            successMsg.style.display = 'block';
+
+            // Scroll cleanly to the card top
+            document.getElementById('sponsorship-journey').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Scroll entrance reveal animations (progressive observer fallback)
+        if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('reveal-active');
+                        }
+                    }
+                },
+                { threshold: 0.15 }
+            );
+
+            document.querySelectorAll('.scroll-reveal').forEach((el) => {
+                observer.observe(el);
+            });
+        }
+    </script>
+</body>
+
+</html>
