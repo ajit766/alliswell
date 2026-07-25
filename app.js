@@ -1,6 +1,6 @@
 // ─── Imports ──────────────────────────────────────────────────────────────────
 import dotenv from 'dotenv';
-dotenv.config({ path: '.env.local' });
+dotenv.config();
 
 import express from 'express';
 import cookieParser from 'cookie-parser';
@@ -25,7 +25,7 @@ const port = normalizePort(process.env.PORT || 5015);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'Public')));
+app.use(express.static(path.join(process.cwd(), 'Public')));
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 

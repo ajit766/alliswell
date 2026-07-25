@@ -12,7 +12,7 @@
 import { MongoClient } from 'mongodb';
 import { randomUUID } from 'crypto';
 import dotenv from 'dotenv';
-dotenv.config({ path: '.env.local' });
+dotenv.config();
 
 const uri = process.env.MONGODB_URI;
 let cachedClient = null;
